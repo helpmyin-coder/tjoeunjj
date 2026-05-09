@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>자격증안내 — 뉴콘텐츠능력개발원</title>
+  <meta name="description" content="AI콘텐츠, AI영상콘텐츠, AI프롬프트, 디지털콘텐츠, 영상편집, 전자출판 자격증 안내">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;800&family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">홈</a><span class="sep"><i class="ti ti-chevron-right"></i></span><span class="current">자격증안내</span></div>
+    <h1 class="page-header-title">발급 가능 자격증 안내</h1>
+    <p class="page-header-desc">AI 및 디지털콘텐츠 분야 12종 민간자격증의 상세 정보를 확인하세요.</p>
+  </div>
+</div>
+
+<section class="section" style="background:white">
+  <div class="container">
+    <div class="tabs" id="cert-tabs">
+      <div class="tab active" data-cat="all">전체</div>
+      <div class="tab" data-cat="ai">AI콘텐츠</div>
+      <div class="tab" data-cat="video">AI영상</div>
+      <div class="tab" data-cat="prompt">AI프롬프트</div>
+      <div class="tab" data-cat="digital">디지털콘텐츠</div>
+      <div class="tab" data-cat="edit">영상편집</div>
+      <div class="tab" data-cat="epub">전자출판</div>
+    </div>
+    <div class="grid grid-3" id="cert-grid" style="gap:24px"></div>
+  </div>
+</section>
+
+<div id="site-footer"></div>
+<script src="js/db.js"></script>
+<script src="js/app.js"></script>
+<script>
+const certData = [
+  { cat:'ai', name:'AI콘텐츠제작전문가 1급', icon:'ti-robot', issued:471, exam:'필기+실기', eligibility:'2급 취득자 또는 관련 경력 2년', desc:'AI 도구를 활용한 고급 콘텐츠 기획 및 제작 능력을 인증하는 자격증입니다.', subjects:'AI 콘텐츠 기획론, 생성형 AI 활용, 프롬프트 엔지니어링 고급, 포트폴리오 제작' },
+  { cat:'ai', name:'AI콘텐츠제작전문가 2급', icon:'ti-robot', issued:0, exam:'필기+실기', eligibility:'제한없음', desc:'AI 기반 콘텐츠 제작의 기초 역량을 평가하는 입문 자격증입니다.', subjects:'AI 기초 이해, 프롬프트 기본, 이미지 생성 도구, 텍스트 콘텐츠 제작' },
+  { cat:'video', name:'AI영상콘텐츠제작전문가 1급', icon:'ti-video', issued:69, exam:'필기+실기', eligibility:'2급 취득자 또는 영상 관련 경력 2년', desc:'AI 도구를 활용한 전문 영상 콘텐츠 기획·제작 능력을 인증합니다.', subjects:'AI 영상 생성(Runway, Sora), AI 음성합성, 고급 편집, 프로젝트 관리' },
+  { cat:'video', name:'AI영상콘텐츠제작전문가 2급', icon:'ti-video', issued:0, exam:'필기+실기', eligibility:'제한없음', desc:'AI 영상 제작 입문자를 위한 기초 자격증입니다.', subjects:'AI영상 기초, 편집 도구 활용, 간단한 영상 제작 실습' },
+  { cat:'prompt', name:'AI프롬프트마스터', icon:'ti-message-chatbot', issued:94, exam:'필기+실기', eligibility:'제한없음', desc:'ChatGPT, Midjourney 등 생성형 AI 프롬프트 작성 전문 역량을 인증합니다.', subjects:'프롬프트 엔지니어링, ChatGPT 활용, 이미지 생성 프롬프트, 업무 자동화' },
+  { cat:'prompt', name:'AI프롬프트지도사', icon:'ti-chalkboard', issued:0, exam:'필기+실기+모의강의', eligibility:'AI프롬프트마스터 취득자', desc:'AI 프롬프트 교육을 수행할 수 있는 강사 역량을 인증합니다.', subjects:'프롬프트 심화, 교수법, 교안 작성, 모의 강의' },
+  { cat:'digital', name:'디지털콘텐츠전문가 1급', icon:'ti-device-desktop', issued:390, exam:'필기+실기', eligibility:'2급 취득자 또는 관련 경력 3년', desc:'디지털 콘텐츠 기획·제작·관리의 고급 전문 역량을 인증합니다.', subjects:'콘텐츠 기획론, UI/UX 디자인, 웹/모바일 콘텐츠, 인터랙티브 콘텐츠' },
+  { cat:'digital', name:'디지털콘텐츠전문가 2급', icon:'ti-device-desktop', issued:0, exam:'필기+실기', eligibility:'제한없음', desc:'디지털 콘텐츠 제작의 기초 능력을 평가하는 자격증입니다.', subjects:'디지털콘텐츠 기초, 이미지 편집, 웹디자인 기초' },
+  { cat:'edit', name:'영상편집전문가 1급', icon:'ti-movie', issued:199, exam:'필기+실기', eligibility:'2급 취득자 또는 영상편집 경력 2년', desc:'프리미어, 애프터이펙트 등을 활용한 전문 영상 편집 역량을 인증합니다.', subjects:'프리미어 고급, 애프터이펙트, 다빈치 리졸브, 색보정, 모션그래픽' },
+  { cat:'edit', name:'영상편집전문가 2급', icon:'ti-movie', issued:0, exam:'필기+실기', eligibility:'제한없음', desc:'영상편집 입문자를 위한 기초 자격증입니다.', subjects:'영상편집 기초, 프리미어 기본, 자막/효과, 음향 편집' },
+  { cat:'epub', name:'전자출판물제작전문가', icon:'ti-book-2', issued:0, exam:'필기+실기', eligibility:'제한없음', desc:'EPUB, 인디자인 등을 활용한 전자출판물 제작 전문 역량을 인증합니다.', subjects:'EPUB 제작, 인디자인 활용, 전자책 레이아웃, 멀티미디어, 접근성 표준' },
+  { cat:'epub', name:'전자출판물제작지도사', icon:'ti-books', issued:0, exam:'필기+실기+모의강의', eligibility:'전자출판물제작전문가 취득자', desc:'전자출판물 제작 교육을 수행할 수 있는 강사 역량을 인증합니다.', subjects:'전자출판 심화, 교수설계, 교안 개발, 실습 지도법' },
+];
+
+const colors = { ai:'var(--primary-600)', video:'var(--error-500)', prompt:'var(--info-500)', digital:'var(--primary-700)', edit:'var(--warning-700)', epub:'var(--neutral-700)' };
+const bgs = { ai:'var(--primary-50)', video:'var(--error-50)', prompt:'var(--info-50)', digital:'var(--primary-50)', edit:'var(--warning-50)', epub:'var(--neutral-100)' };
+
+function renderCerts(filter) {
+  const filtered = filter === 'all' ? certData : certData.filter(c => c.cat === filter);
+  document.getElementById('cert-grid').innerHTML = filtered.map(c => `
+    <div class="cert-card">
+      <div class="cert-card-header" style="background:linear-gradient(135deg, ${colors[c.cat]}, ${colors[c.cat]}dd)">
+        <div class="cert-card-level"><i class="ti ${c.icon}"></i> 민간자격증</div>
+        <div class="cert-card-name">${c.name}</div>
+      </div>
+      <div class="cert-card-body">
+        <p style="font-size:13px;color:var(--neutral-600);line-height:1.6;margin-bottom:16px">${c.desc}</p>
+        <div class="cert-card-row"><span style="color:var(--neutral-500)">시험방식</span><span style="font-weight:500">${c.exam}</span></div>
+        <div class="cert-card-row"><span style="color:var(--neutral-500)">응시자격</span><span style="font-weight:500">${c.eligibility}</span></div>
+        <div class="cert-card-row"><span style="color:var(--neutral-500)">시험과목</span><span style="font-weight:500;font-size:12px;text-align:right;max-width:200px">${c.subjects}</span></div>
+        ${c.issued ? `<div class="cert-card-row"><span style="color:var(--neutral-500)">발급현황</span><span style="font-weight:700;color:var(--success-500)">${c.issued}명 발급</span></div>` : ''}
+        <div style="margin-top:16px;display:flex;gap:8px">
+          <a href="apply.html" class="btn btn-sm btn-primary" style="flex:1;justify-content:center"><i class="ti ti-file-certificate"></i> 자격증 신청</a>
+          <a href="programs.html" class="btn btn-sm btn-outline" style="flex:1;justify-content:center"><i class="ti ti-book"></i> 교육과정</a>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+renderCerts('all');
+document.querySelectorAll('#cert-tabs .tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('#cert-tabs .tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    renderCerts(tab.dataset.cat);
+  });
+});
+</script>
+</body>
+</html>

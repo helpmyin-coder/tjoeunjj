@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>관리자 — 뉴콘텐츠능력개발원</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;800&family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .admin-layout { display: flex; min-height: calc(100vh - 100px); }
+    .admin-sidebar { width: 240px; background: white; border-right: 1px solid var(--neutral-200); padding: 24px 0; flex-shrink: 0; }
+    .admin-sidebar-item { display: flex; align-items: center; gap: 10px; padding: 10px 24px; font-size: 14px; color: var(--neutral-600); cursor: pointer; transition: all var(--transition-base); font-weight: 500; }
+    .admin-sidebar-item:hover { background: var(--neutral-50); color: var(--neutral-900); }
+    .admin-sidebar-item.active { background: var(--primary-50); color: var(--primary-600); border-right: 3px solid var(--primary-500); }
+    .admin-sidebar-item i { font-size: 18px; }
+    .admin-content { flex: 1; padding: 32px; background: var(--neutral-50); overflow-y: auto; }
+    .admin-panel { display: none; }
+    .admin-panel.active { display: block; }
+    .admin-card { background: white; border-radius: var(--radius-xl); border: 1px solid var(--neutral-200); padding: 24px; margin-bottom: 24px; }
+    .admin-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+    @media(max-width:768px) {
+      .admin-layout { flex-direction: column; }
+      .admin-sidebar { width: 100%; display: flex; overflow-x: auto; padding: 0; border-right: none; border-bottom: 1px solid var(--neutral-200); }
+      .admin-sidebar-item { white-space: nowrap; padding: 12px 16px; border-right: none !important; }
+      .admin-sidebar-item.active { border-bottom: 3px solid var(--primary-500); border-right: none !important; }
+    }
+  </style>
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="admin-layout">
+  <!-- Sidebar -->
+  <div class="admin-sidebar">
+    <div style="padding:0 24px 16px;font-size:12px;font-weight:600;color:var(--neutral-400);text-transform:uppercase;letter-spacing:0.08em">관리자 메뉴</div>
+    <div class="admin-sidebar-item active" data-panel="dashboard"><i class="ti ti-dashboard"></i> 대시보드</div>
+    <div class="admin-sidebar-item" data-panel="cert-apps"><i class="ti ti-file-certificate"></i> 자격증 신청관리</div>
+    <div class="admin-sidebar-item" data-panel="members"><i class="ti ti-users"></i> 회원관리</div>
+    <div class="admin-sidebar-item" data-panel="instructors"><i class="ti ti-chalkboard"></i> 강사관리</div>
+    <div class="admin-sidebar-item" data-panel="courses"><i class="ti ti-book"></i> 과정관리</div>
+    <div class="admin-sidebar-item" data-panel="inquiries"><i class="ti ti-message-circle"></i> 문의관리</div>
+  </div>
+
+  <!-- Content -->
+  <div class="admin-content">
+    <div id="panel-dashboard" class="admin-panel active">
+      <h2 style="font-size:24px;font-weight:800;margin-bottom:24px">대시보드</h2>
+      <div class="grid grid-4" style="margin-bottom:24px" id="dash-stats"></div>
+      <div class="grid grid-2">
+        <div class="admin-card"><h3><i class="ti ti-file-certificate" style="color:var(--primary-500)"></i> 최근 자격증 신청</h3><div id="dash-recent-apps"></div></div>
+        <div class="admin-card"><h3><i class="ti ti-message-circle" style="color:var(--info-500)"></i> 최근 문의</h3><div id="dash-recent-inq"></div></div>
+      </div>
+    </div>
+    <div id="panel-cert-apps" class="admin-panel">
+      <h2 style="font-size:24px;font-weight:800;margin-bottom:24px">자격증 신청 관리</h2>
+      <div class="admin-card"><div class="table-wrap" id="cert-apps-table"></div></div>
+    </div>
+    <div id="panel-members" class="admin-panel">
+      <h2 style="font-size:24px;font-weight:800;margin-bottom:24px">회원 관리</h2>
+      <div class="admin-card"><div class="table-wrap" id="members-table"></div></div>
+    </div>
+    <div id="panel-instructors" class="admin-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+        <h2 style="font-size:24px;font-weight:800">강사 관리</h2>
+        <button class="btn btn-md btn-primary" onclick="showAddInstructorModal()"><i class="ti ti-plus"></i> 강사 등록</button>
+      </div>
+      <div class="admin-card"><div class="table-wrap" id="instructors-table"></div></div>
+    </div>
+    <div id="panel-courses" class="admin-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+        <h2 style="font-size:24px;font-weight:800">과정 관리</h2>
+        <button class="btn btn-md btn-primary" onclick="showAddCourseModal()"><i class="ti ti-plus"></i> 과정 등록</button>
+      </div>
+      <div class="admin-card"><div class="table-wrap" id="courses-table"></div></div>
+    </div>
+    <div id="panel-inquiries" class="admin-panel">
+      <h2 style="font-size:24px;font-weight:800;margin-bottom:24px">문의 관리</h2>
+      <div class="admin-card"><div class="table-wrap" id="inquiries-table"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Modals -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal" id="modal-content"></div>
+</div>
+
+<div id="site-footer"></div>
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<!-- Project Scripts -->
+<script src="js/firebase-config.js"></script>
+<script src="js/cloudinary.js"></script>
+<script src="js/db.js"></script>
+<script src="js/app.js"></script>
+<script>
+// Auth check
+const user = DB.members.current();
+if (!user || user.role !== 'admin') { location.href = 'login.html'; }
+
+// Sidebar nav
+document.querySelectorAll('.admin-sidebar-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.admin-sidebar-item').forEach(i => i.classList.remove('active'));
+    document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+    item.classList.add('active');
+    document.getElementById('panel-' + item.dataset.panel).classList.add('active');
+    loadPanel(item.dataset.panel);
+  });
+});
+
+function loadPanel(name) {
+  if (name === 'dashboard') loadDashboard();
+  else if (name === 'cert-apps') loadCertApps();
+  else if (name === 'members') loadMembers();
+  else if (name === 'instructors') loadInstructors();
+  else if (name === 'courses') loadCourses();
+  else if (name === 'inquiries') loadInquiries();
+}
+
+async function loadDashboard() {
+  const [apps, members, insts, inqs] = await Promise.all([DB.certApps.getAll(), DB.members.getAll(), DB.instructors.getAll(), DB.inquiries.getAll()]);
+  document.getElementById('dash-stats').innerHTML = `
+    <div class="stat-card"><div class="stat-icon stat-icon-blue"><i class="ti ti-file-certificate"></i></div><div><div class="stat-label">자격증 신청</div><div class="stat-value">${apps.length}</div></div></div>
+    <div class="stat-card"><div class="stat-icon stat-icon-green"><i class="ti ti-users"></i></div><div><div class="stat-label">회원 수</div><div class="stat-value">${members.length}</div></div></div>
+    <div class="stat-card"><div class="stat-icon stat-icon-amber"><i class="ti ti-chalkboard"></i></div><div><div class="stat-label">강사 수</div><div class="stat-value">${insts.length}</div></div></div>
+    <div class="stat-card"><div class="stat-icon stat-icon-info"><i class="ti ti-message-circle"></i></div><div><div class="stat-label">문의</div><div class="stat-value">${inqs.length}</div></div></div>`;
+  document.getElementById('dash-recent-apps').innerHTML = apps.slice(0,5).map(a => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--neutral-100);font-size:13px"><div><strong>${a.name}</strong> — ${a.certName}</div><span class="badge ${a.status==='접수'?'badge-warning':a.status==='승인'?'badge-success':'badge-error'}">${a.status}</span></div>`).join('') || '<div style="color:var(--neutral-500);font-size:14px;padding:16px;text-align:center">신청 내역 없음</div>';
+  document.getElementById('dash-recent-inq').innerHTML = inqs.slice(0,5).map(q => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--neutral-100);font-size:13px"><div><span class="badge badge-info">${q.type}</span> ${q.title}</div><span class="badge ${q.status==='접수'?'badge-warning':'badge-success'}">${q.status}</span></div>`).join('') || '<div style="color:var(--neutral-500);font-size:14px;padding:16px;text-align:center">문의 없음</div>';
+}
+
+async function loadCertApps() {
+  const apps = await DB.certApps.getAll();
+  document.getElementById('cert-apps-table').innerHTML = `<table><thead><tr><th>신청일</th><th>이름</th><th>자격증</th><th>이메일</th><th>상태</th><th>관리</th></tr></thead><tbody>${apps.map(a => `<tr><td>${formatDate(a.createdAt)}</td><td><strong>${a.name}</strong></td><td>${a.certName}</td><td>${a.email}</td><td><span class="badge ${a.status==='접수'?'badge-warning':a.status==='승인'?'badge-success':'badge-error'}">${a.status}</span>${a.certNumber?`<br><small style="color:var(--success-500)">No.${a.certNumber}</small>`:''}</td><td style="white-space:nowrap"><button class="btn btn-sm btn-success" onclick="approveCert('${a.id}')"><i class="ti ti-check"></i></button> <button class="btn btn-sm btn-danger" onclick="rejectCert('${a.id}')"><i class="ti ti-x"></i></button></td></tr>`).join('')}</tbody></table>`;
+}
+async function approveCert(id) { const num='NCD-'+Date.now().toString().slice(-8); await DB.certApps.updateStatus(id,'승인',num); showToast('자격증이 승인되었습니다. 번호: '+num); loadCertApps(); }
+async function rejectCert(id) { await DB.certApps.updateStatus(id,'반려'); showToast('반려 처리되었습니다.','error'); loadCertApps(); }
+
+async function loadMembers() {
+  const members = await DB.members.getAll();
+  document.getElementById('members-table').innerHTML = `<table><thead><tr><th>가입일</th><th>이름</th><th>이메일</th><th>역할</th><th>상태</th><th>관리</th></tr></thead><tbody>${members.map(m => `<tr><td>${formatDate(m.createdAt)}</td><td><strong>${m.name}</strong></td><td>${m.email}</td><td><span class="badge badge-neutral">${m.role}</span></td><td><span class="badge ${m.status==='승인'?'badge-success':'badge-warning'}">${m.status}</span></td><td><button class="btn btn-sm btn-success" onclick="approveMember('${m.id}')">승인</button> <button class="btn btn-sm btn-danger" onclick="deleteMember('${m.id}')">삭제</button></td></tr>`).join('')}</tbody></table>`;
+}
+async function approveMember(id) { await DB.members.update(id,{status:'승인'}); showToast('회원 승인 완료'); loadMembers(); }
+async function deleteMember(id) { if(confirm('삭제하시겠습니까?')) { await DB.members.delete(id); loadMembers(); } }
+
+async function loadInstructors() {
+  const insts = await DB.instructors.getAll();
+  document.getElementById('instructors-table').innerHTML = `<table><thead><tr><th>이름</th><th>전문분야</th><th>이메일</th><th>보유자격증</th><th>상태</th><th>관리</th></tr></thead><tbody>${insts.map(i => `<tr><td><strong>${i.name}</strong></td><td>${i.specialty}</td><td>${i.email}</td><td>${i.certHeld||'-'}</td><td><span class="badge ${i.status==='활동중'?'badge-success':'badge-neutral'}">${i.status}</span></td><td><button class="btn btn-sm btn-danger" onclick="deleteInstructor('${i.id}')"><i class="ti ti-trash"></i></button></td></tr>`).join('')}</tbody></table>`;
+}
+async function deleteInstructor(id) { if(confirm('삭제?')) { await DB.instructors.delete(id); loadInstructors(); } }
+function showAddInstructorModal() {
+  openModal('강사 등록', `<form id="add-inst-form"><div class="form-group"><label class="form-label">이름 *</label><input class="form-input" id="inst-name" required></div><div class="form-group"><label class="form-label">이메일 *</label><input class="form-input" id="inst-email" type="email" required></div><div class="form-group"><label class="form-label">전화번호</label><input class="form-input" id="inst-phone"></div><div class="form-group"><label class="form-label">전문분야</label><input class="form-input" id="inst-spec" placeholder="예: AI콘텐츠제작"></div><div class="form-group"><label class="form-label">경력</label><textarea class="form-input form-textarea" id="inst-career"></textarea></div><div class="form-group"><label class="form-label">보유자격증</label><input class="form-input" id="inst-cert"></div></form>`, async () => {
+    await DB.instructors.add({name:gv('inst-name'),email:gv('inst-email'),phone:gv('inst-phone'),specialty:gv('inst-spec'),career:gv('inst-career'),certHeld:gv('inst-cert')});
+    showToast('강사가 등록되었습니다.'); closeModal(); loadInstructors();
+  });
+}
+
+async function loadCourses() {
+  const courses = await DB.courses.getAll();
+  document.getElementById('courses-table').innerHTML = `<table><thead><tr><th>과정명</th><th>분야</th><th>강사</th><th>모집현황</th><th>상태</th><th>관리</th></tr></thead><tbody>${courses.map(c => `<tr><td><strong>${c.title}</strong><br><small style="color:var(--neutral-500)">${c.certName}</small></td><td>${c.category}</td><td>${c.instructor}</td><td>${c.currentStudents}/${c.maxStudents}명</td><td><span class="badge ${c.status==='모집중'?'badge-success':'badge-neutral'}">${c.status}</span></td><td><button class="btn btn-sm btn-danger" onclick="deleteCourse('${c.id}')"><i class="ti ti-trash"></i></button></td></tr>`).join('')}</tbody></table>`;
+}
+async function deleteCourse(id) { if(confirm('삭제?')) { await DB.courses.delete(id); loadCourses(); } }
+function showAddCourseModal() {
+  openModal('과정 등록', `<form id="add-course-form"><div class="form-group"><label class="form-label">과정명 *</label><input class="form-input" id="c-title" required></div><div class="form-group"><label class="form-label">자격증명 *</label><input class="form-input" id="c-cert" required></div><div class="form-group"><label class="form-label">분야</label><input class="form-input" id="c-cat" placeholder="AI콘텐츠, AI영상 등"></div><div class="form-group"><label class="form-label">기간</label><input class="form-input" id="c-dur" placeholder="8주 (총 32시간)"></div><div class="form-group"><label class="form-label">일정</label><input class="form-input" id="c-sched" placeholder="매주 토요일 10:00-14:00"></div><div class="form-group"><label class="form-label">수강료</label><input class="form-input" id="c-price" placeholder="350,000원"></div><div class="form-group"><label class="form-label">강사</label><input class="form-input" id="c-inst"></div><div class="form-group"><label class="form-label">정원</label><input class="form-input" id="c-max" type="number" value="30"></div></form>`, async () => {
+    await DB.courses.add({title:gv('c-title'),certName:gv('c-cert'),category:gv('c-cat'),duration:gv('c-dur'),schedule:gv('c-sched'),price:gv('c-price'),instructor:gv('c-inst'),maxStudents:parseInt(gv('c-max'))||30,currentStudents:0,curriculum:''});
+    showToast('과정이 등록되었습니다.'); closeModal(); loadCourses();
+  });
+}
+
+async function loadInquiries() {
+  const inqs = await DB.inquiries.getAll();
+  document.getElementById('inquiries-table').innerHTML = `<table><thead><tr><th>접수일</th><th>유형</th><th>이름</th><th>제목</th><th>상태</th><th>관리</th></tr></thead><tbody>${inqs.map(q => `<tr><td>${formatDate(q.createdAt)}</td><td><span class="badge badge-info">${q.type}</span></td><td>${q.name}</td><td>${q.title}</td><td><span class="badge ${q.status==='접수'?'badge-warning':'badge-success'}">${q.status}</span></td><td><button class="btn btn-sm btn-primary" onclick="showReplyModal('${q.id}')">답변</button> <button class="btn btn-sm btn-danger" onclick="deleteInquiry('${q.id}')"><i class="ti ti-trash"></i></button></td></tr>`).join('')}</tbody></table>`;
+}
+async function deleteInquiry(id) { if(confirm('삭제?')) { await DB.inquiries.delete(id); loadInquiries(); } }
+async function showReplyModal(id) {
+  const inqs = await DB.inquiries.getAll();
+  const q = inqs.find(i => i.id === id);
+  if (!q) return;
+  openModal('문의 답변', `<div style="background:var(--neutral-50);padding:16px;border-radius:var(--radius-lg);margin-bottom:16px"><div style="font-size:13px;color:var(--neutral-500);margin-bottom:4px">${q.name} · ${q.type}</div><div style="font-size:15px;font-weight:600;margin-bottom:8px">${q.title}</div><div style="font-size:14px;color:var(--neutral-700)">${q.message}</div></div><div class="form-group"><label class="form-label">답변 내용</label><textarea class="form-input form-textarea" id="reply-text" rows="4">${q.reply||''}</textarea></div>`, async () => {
+    await DB.inquiries.updateReply(id, gv('reply-text'));
+    showToast('답변이 등록되었습니다.'); closeModal(); loadInquiries();
+  });
+}
+
+function gv(id) { return document.getElementById(id).value; }
+function openModal(title, body, onSave) {
+  const modal = document.getElementById('modal-content');
+  modal.innerHTML = `<div class="modal-header"><h3 class="modal-title">${title}</h3><button class="modal-close" onclick="closeModal()"><i class="ti ti-x"></i></button></div><div class="modal-body">${body}</div><div class="modal-footer"><button class="btn btn-md btn-ghost" onclick="closeModal()">취소</button><button class="btn btn-md btn-primary" id="modal-save">저장</button></div>`;
+  document.getElementById('modal-overlay').classList.add('active');
+  document.getElementById('modal-save').addEventListener('click', onSave);
+}
+function closeModal() { document.getElementById('modal-overlay').classList.remove('active'); }
+document.getElementById('modal-overlay').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+
+loadDashboard();
+</script>
+</body>
+</html>

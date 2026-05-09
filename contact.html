@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>문의하기 — 뉴콘텐츠능력개발원</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;800&family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">홈</a><span class="sep"><i class="ti ti-chevron-right"></i></span><span class="current">문의하기</span></div>
+    <h1 class="page-header-title">문의하기</h1>
+    <p class="page-header-desc">교육과정, 강사파견, 자격증 등 궁금한 사항을 문의해 주세요.</p>
+  </div>
+</div>
+
+<section class="section" style="background:white">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px" class="grid-responsive">
+      <!-- Contact Form -->
+      <div class="card" style="padding:32px">
+        <h3 style="font-size:20px;font-weight:700;margin-bottom:24px"><i class="ti ti-message-circle" style="color:var(--primary-500)"></i> 상담 문의</h3>
+        <form id="inquiry-form">
+          <div class="form-group">
+            <label class="form-label">문의 유형 <span class="required">*</span></label>
+            <select class="form-input form-select" id="inq-type" required>
+              <option value="">선택하세요</option>
+              <option value="교육과정">교육과정 문의</option>
+              <option value="강사파견">강사파견 문의</option>
+              <option value="자격증">자격증 문의</option>
+              <option value="기타">기타 문의</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">이름 / 기관명 <span class="required">*</span></label>
+            <input class="form-input" id="inq-name" type="text" placeholder="이름 또는 기관명" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">이메일 <span class="required">*</span></label>
+            <input class="form-input" id="inq-email" type="email" placeholder="example@email.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">연락처 <span class="required">*</span></label>
+            <input class="form-input" id="inq-phone" type="tel" placeholder="010-0000-0000" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">제목 <span class="required">*</span></label>
+            <input class="form-input" id="inq-title" type="text" placeholder="문의 제목" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">문의 내용 <span class="required">*</span></label>
+            <textarea class="form-input form-textarea" id="inq-message" placeholder="문의 내용을 상세히 작성해주세요" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-lg btn-primary" style="width:100%;justify-content:center">
+            <i class="ti ti-send"></i> 문의 보내기
+          </button>
+        </form>
+      </div>
+
+      <!-- Contact Info -->
+      <div>
+        <div class="card" style="padding:32px;margin-bottom:24px">
+          <h3 style="font-size:20px;font-weight:700;margin-bottom:24px"><i class="ti ti-building" style="color:var(--primary-500)"></i> 연락처 정보</h3>
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <div style="display:flex;gap:16px;align-items:flex-start">
+              <div style="width:44px;height:44px;background:var(--primary-50);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                <i class="ti ti-phone" style="font-size:20px;color:var(--primary-600)"></i>
+              </div>
+              <div>
+                <div style="font-size:14px;font-weight:600;margin-bottom:2px">전화 문의</div>
+                <div style="font-size:14px;color:var(--neutral-600)">063-717-1001</div>
+                <div style="font-size:12px;color:var(--neutral-500)">평일 09:00 - 18:00</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:16px;align-items:flex-start">
+              <div style="width:44px;height:44px;background:var(--success-50);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                <i class="ti ti-mail" style="font-size:20px;color:var(--success-500)"></i>
+              </div>
+              <div>
+                <div style="font-size:14px;font-weight:600;margin-bottom:2px">이메일 문의</div>
+                <div style="font-size:14px;color:var(--neutral-600)">dpham@nate.com</div>
+                <div style="font-size:12px;color:var(--neutral-500)">24시간 접수 가능</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:16px;align-items:flex-start">
+              <div style="width:44px;height:44px;background:var(--warning-50);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                <i class="ti ti-map-pin" style="font-size:20px;color:var(--warning-700)"></i>
+              </div>
+              <div>
+                <div style="font-size:14px;font-weight:600;margin-bottom:2px">방문 상담</div>
+                <div style="font-size:14px;color:var(--neutral-600)">전북특별자치도 전주시 완산구 기린대로 219</div>
+                <div style="font-size:12px;color:var(--neutral-500)">대표 김미영</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="overflow:hidden">
+          <iframe src="https://www.google.com/maps?q=전북특별자치도+전주시+완산구+기린대로+219&output=embed" width="100%" height="240" style="border:0" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+@media(max-width:768px){ .grid-responsive { grid-template-columns:1fr !important; } }
+</style>
+
+<div id="site-footer"></div>
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<!-- Project Scripts -->
+<script src="js/firebase-config.js"></script>
+<script src="js/cloudinary.js"></script>
+<script src="js/db.js"></script>
+<script src="js/app.js"></script>
+<script>
+document.getElementById('inquiry-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  await DB.inquiries.add({
+    type: document.getElementById('inq-type').value,
+    name: document.getElementById('inq-name').value,
+    email: document.getElementById('inq-email').value,
+    phone: document.getElementById('inq-phone').value,
+    title: document.getElementById('inq-title').value,
+    message: document.getElementById('inq-message').value,
+  });
+  showToast('문의가 접수되었습니다. 빠른 시일 내에 답변드리겠습니다.', 'success');
+  this.reset();
+});
+</script>
+</body>
+</html>
